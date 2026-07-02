@@ -87,4 +87,14 @@ async function addGrade(idSoldier, grade) {
   }
 }
 
-addGrade("1", 20);
+async function getSoldierSchedule(idSoldier) {
+  try {
+    const soldiers = await readJson("soldiers.json");
+    if (!Object.keys(soldiers).includes(idSoldier)) {
+      throw new Error("ERROR: Soldier not found");
+    }
+    console.log(soldiers[idSoldier].schedule);
+  } catch (err) {
+    console.log(err.message);
+  }
+}
