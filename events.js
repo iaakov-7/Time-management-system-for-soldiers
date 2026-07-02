@@ -32,7 +32,7 @@ export function lowGradeEvent(soldier) {
   soldier.activeEvents.push("lowGrade");
 }
 
-export function RemoveLowAvg(soldier) {
+export function removeLowAvg(soldier) {
   for (const day of soldier["schedule"]) {
     if (day["day"] === "Monday" || day["day"] === "Wednesday") {
       day["end"] = "18:00";
@@ -43,7 +43,7 @@ export function RemoveLowAvg(soldier) {
   );
 }
 
-export function RemoveLowGrade(soldier) {
+export function removeLowGrade(soldier) {
   for (const day of soldier["schedule"]) {
     if (day["day"] === "Monday" || day["day"] === "Wednesday") {
       day["end"] = "18:00";
@@ -52,4 +52,14 @@ export function RemoveLowGrade(soldier) {
   soldier.activeEvents = soldier.activeEvents.filter(
     (event) => event != "lowGrade",
   );
+}
+
+export function warEvent(soldier) {
+  const today = new Date().toISOString().split("T")[0];
+  for (const day of soldier.schedule) {
+    if (day["date"] === today) {
+      day["end"] = "17:00";
+    }
+  }
+  soldier.activeEvents.push("AiranWar");
 }
