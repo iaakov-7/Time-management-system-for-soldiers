@@ -4,13 +4,14 @@ async function createSoldier(idSoldier, name) {
   try {
     const soldiers = await readJson("soldiers.json");
     if (Object.keys(soldiers).includes(idSoldier)) {
-      throw new Error("Id is already exists");
+      throw new Error("ERROR: Id is already exists");
     }
     const soldier = {
       [idSoldier]: {
         name: name,
         lastGrade: null,
         avg: null,
+        gradesCount: 0,
         activeEvents: [],
         familyLeave: [],
         schedule: await readJson("system.json"),
@@ -23,4 +24,47 @@ async function createSoldier(idSoldier, name) {
     console.log(err.message);
   }
 }
-createSoldier("123459", "david");
+
+async function deleteSoldier(idSoldier) {
+  try {
+    const soldiers = await readJson("soldiers.json");
+    if (!Object.keys(soldiers).includes(idSoldier)) {
+      throw new Error("ERROR: Soldier is not found");
+    }
+    delete soldiers[idSoldier];
+    await writeJson("soldiers.json", soldiers);
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+async function showAllSoldiers() {
+  try {
+    const soldiers = await readJson("soldiers.json");
+    for (const value of Object.values(soldiers)) {
+      console.log("***************");
+      console.log("soldier name: " + value.name);
+      console.log("grades average: " + value.avg);
+      console.log("active events: " + value.activeEvents);
+    }
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+async function addGrade(idSoldier, grade) {
+  try {
+    const soldiers = await readJson("soldiers.json");
+    if (!Object.keys(soldiers).includes(idSoldier)) {
+      throw new Error("ERROR: Soldier not found");
+    }
+    soldiers[idSoldier].lastGrade = grade;
+    const avg = soldiers[idSoldier].avg;
+    const countGread = soldiers[idSoldier].gradesCount;
+    soldiers[idSoldier].avg = (avg * countGread + grade) / (countGread + 1);
+    soldiers[idSoldier].gradesCount += 1;
+    await writeJson("soldiers.json", soldiers);
+  } catch (err) {
+    console.log(err.message);
+  }
+}
